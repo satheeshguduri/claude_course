@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 - What is Generative AI?</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0a1a;
+    color: #e0e0ff;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(100,100,255,0.2);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav .logo { font-size: 1.2rem; font-weight: 700; color: #7c6fff; }
+  .nav .chapter-badge {
+    background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+    padding: 6px 16px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 600;
+  }
+  .progress-bar {
+    height: 4px; background: rgba(255,255,255,0.1);
+    position: sticky; top: 61px; z-index: 99;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7c6fff, #ff6fb0);
+    width: 0%; transition: width 0.4s ease;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center; padding: 80px 24px 60px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(124,111,255,0.15) 0%, transparent 70%);
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #7c6fff 0%, #ff6fb0 50%, #ffb347 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .hero .telugu { font-size: clamp(1rem, 3vw, 1.4rem); color: #a0a0cc; margin-bottom: 24px; }
+  .hero .subtitle { color: #6060aa; font-size: 1rem; }
+
+  /* ── CARDS GRID ── */
+  .section { padding: 48px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-size: 1.6rem; font-weight: 700; margin-bottom: 8px;
+    background: linear-gradient(90deg, #7c6fff, #ff6fb0);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-telugu { color: #8888bb; margin-bottom: 32px; font-size: 1rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(124,111,255,0.2);
+    border-radius: 16px; padding: 28px;
+    transition: all 0.3s ease; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(124,111,255,0.08), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .card:hover { border-color: rgba(124,111,255,0.5); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(124,111,255,0.15); }
+  .card:hover::before { opacity: 1; }
+  .card .icon { font-size: 2.5rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: #c8c8ff; }
+  .card .card-telugu { font-size: 0.9rem; color: #7070aa; margin-bottom: 10px; }
+  .card p { font-size: 0.95rem; color: #9090bb; line-height: 1.6; }
+
+  /* ── BRAIN VISUAL ── */
+  .brain-visual {
+    display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+    padding: 60px 24px;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(124,111,255,0.1);
+    border-bottom: 1px solid rgba(124,111,255,0.1);
+  }
+  .brain-box {
+    text-align: center; padding: 32px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 20px;
+    border: 1px solid rgba(124,111,255,0.2);
+    min-width: 180px;
+  }
+  .brain-box .big-icon { font-size: 4rem; margin-bottom: 16px; display: block; }
+  .brain-box h3 { font-size: 1rem; color: #c8c8ff; margin-bottom: 6px; }
+  .brain-box p { font-size: 0.85rem; color: #7070aa; }
+  .arrow-flow {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .arrow-flow .arrow { font-size: 2rem; color: #7c6fff; animation: pulse 1.5s infinite; }
+  .arrow-flow span { font-size: 0.8rem; color: #6060aa; text-align: center; max-width: 120px; }
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    background: rgba(255,255,255,0.03);
+    border-radius: 16px; overflow: hidden;
+    margin-top: 12px;
+  }
+  .compare-table th {
+    background: rgba(124,111,255,0.2);
+    padding: 16px; text-align: left;
+    font-size: 0.95rem; color: #c8c8ff;
+  }
+  .compare-table td {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(124,111,255,0.1);
+    font-size: 0.9rem; color: #9090bb; line-height: 1.5;
+  }
+  .compare-table tr:hover td { background: rgba(124,111,255,0.05); }
+  .tag {
+    display: inline-block; padding: 3px 10px; border-radius: 10px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .tag.trad { background: rgba(255,150,50,0.15); color: #ffb347; border: 1px solid rgba(255,150,50,0.3); }
+  .tag.gen  { background: rgba(124,111,255,0.15); color: #a09fff; border: 1px solid rgba(124,111,255,0.3); }
+
+  /* ── FLUTTER USECASES ── */
+  .usecase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .usecase-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,111,176,0.2);
+    border-radius: 14px; padding: 20px;
+    transition: all 0.3s;
+  }
+  .usecase-card:hover { border-color: rgba(255,111,176,0.5); transform: scale(1.02); }
+  .usecase-card .uc-icon { font-size: 2rem; margin-bottom: 10px; }
+  .usecase-card h4 { font-size: 0.95rem; color: #ff9fd8; margin-bottom: 4px; }
+  .usecase-card .uc-telugu { font-size: 0.8rem; color: #7070aa; margin-bottom: 8px; }
+  .usecase-card p { font-size: 0.85rem; color: #8888aa; line-height: 1.5; }
+  .usecase-card .code-snippet {
+    margin-top: 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px; padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem; color: #7c6fff;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, #7c6fff, #ff6fb0);
+  }
+  .tl-item { position: relative; margin-bottom: 32px; }
+  .tl-dot {
+    position: absolute; left: -31px; top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #7c6fff; border: 2px solid #0a0a1a;
+    box-shadow: 0 0 12px rgba(124,111,255,0.6);
+  }
+  .tl-year { font-size: 0.8rem; color: #7c6fff; font-weight: 700; margin-bottom: 4px; }
+  .tl-title { font-size: 1rem; color: #c8c8ff; font-weight: 600; margin-bottom: 4px; }
+  .tl-desc { font-size: 0.88rem; color: #7070aa; line-height: 1.5; }
+
+  /* ── QUIZ SECTION ── */
+  .quiz-section {
+    background: linear-gradient(135deg, rgba(124,111,255,0.08), rgba(255,111,176,0.08));
+    border: 1px solid rgba(124,111,255,0.25);
+    border-radius: 20px; padding: 36px;
+    margin: 48px 24px; max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+  .quiz-header { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; color: #c8c8ff; }
+  .quiz-telugu { font-size: 0.95rem; color: #7070aa; margin-bottom: 28px; }
+  .question { margin-bottom: 28px; }
+  .q-text { font-size: 1rem; color: #e0e0ff; margin-bottom: 14px; font-weight: 600; }
+  .q-telugu { font-size: 0.88rem; color: #7070aa; margin-bottom: 14px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(124,111,255,0.2);
+    border-radius: 10px; cursor: pointer;
+    transition: all 0.25s; font-size: 0.9rem; color: #9090bb;
+  }
+  .option:hover { background: rgba(124,111,255,0.12); border-color: rgba(124,111,255,0.4); color: #c8c8ff; }
+  .option.correct { background: rgba(0,200,100,0.12); border-color: rgba(0,200,100,0.4); color: #66ffaa; }
+  .option.wrong   { background: rgba(255,80,80,0.12);  border-color: rgba(255,80,80,0.4);  color: #ff8888; }
+  .option .opt-key {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(124,111,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; color: #a09fff; flex-shrink: 0;
+  }
+  .feedback {
+    margin-top: 12px; padding: 12px 16px; border-radius: 10px;
+    font-size: 0.88rem; display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(0,200,100,0.1); color: #66ffaa; border: 1px solid rgba(0,200,100,0.3); }
+  .feedback.wrong   { background: rgba(255,80,80,0.1);  color: #ff8888; border: 1px solid rgba(255,80,80,0.3); }
+
+  /* ── ASSIGNMENT ── */
+  .assignment {
+    background: rgba(255,179,71,0.06);
+    border: 1px solid rgba(255,179,71,0.25);
+    border-radius: 20px; padding: 36px;
+    margin: 0 24px 60px; max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+  .assignment-header { font-size: 1.4rem; font-weight: 700; color: #ffb347; margin-bottom: 6px; }
+  .assignment-telugu { font-size: 0.9rem; color: #7070aa; margin-bottom: 20px; }
+  .task {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px; background: rgba(255,255,255,0.03);
+    border-radius: 12px; margin-bottom: 12px;
+    border: 1px solid rgba(255,179,71,0.15);
+  }
+  .task-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,179,71,0.2); color: #ffb347;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+  }
+  .task-content h4 { color: #ffb347; font-size: 0.95rem; margin-bottom: 4px; }
+  .task-content p  { color: #8888aa; font-size: 0.88rem; line-height: 1.5; }
+
+  /* ── NEXT BTN ── */
+  .next-btn {
+    display: block; margin: 0 auto 60px;
+    padding: 16px 48px;
+    background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+    border: none; border-radius: 50px;
+    color: white; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+    text-decoration: none; text-align: center; width: fit-content;
+  }
+  .next-btn:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(124,111,255,0.4); }
+
+  /* ── QUIZ SCORE ── */
+  .score-display {
+    text-align: center; padding: 20px;
+    font-size: 1.2rem; color: #c8c8ff;
+    display: none;
+  }
+  .score-display.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">🤖 GenAI for Flutter Devs</div>
+  <div class="chapter-badge">Chapter 1 of 8</div>
+</nav>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>What is Generative AI?</h1>
+  <div class="telugu">జనరేటివ్ AI అంటే ఏమిటి? — పూర్తి విజువల్ గైడ్</div>
+  <div class="subtitle">Visual Learning • Telugu Explanations • Flutter Real Use Cases</div>
+</div>
+
+<!-- SECTION 1: AI Family Tree -->
+<div class="section">
+  <div class="section-title">🌳 The AI Family Tree</div>
+  <div class="section-telugu">AI కుటుంబం — ఇందులో Generative AI ఎక్కడ వస్తుంది?</div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Artificial Intelligence (AI)</h3>
+      <div class="card-telugu">కృత్రిమ మేధస్సు — అన్నిటికీ పెద్ద తండ్రి</div>
+      <p>Machines that can think and act like humans. The big umbrella that includes everything.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Machine Learning (ML)</h3>
+      <div class="card-telugu">డేటా నుండి నేర్చుకోవడం — rules రాయకుండా</div>
+      <p>Instead of writing rules, you feed data and the machine learns patterns automatically.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🕸️</div>
+      <h3>Deep Learning (DL)</h3>
+      <div class="card-telugu">Human brain లాంటి neural networks</div>
+      <p>Uses layers of neural networks inspired by the human brain. Powers image & speech recognition.</p>
+    </div>
+    <div class="card" style="border-color: rgba(255,111,176,0.4); background: rgba(255,111,176,0.05);">
+      <div class="icon">✨</div>
+      <h3>Generative AI</h3>
+      <div class="card-telugu">కొత్త content తయారు చేయడం — text, image, code</div>
+      <p><strong style="color:#ff9fd8">NEW CONTENT CREATOR!</strong> Can create text, images, code, audio — things that never existed before.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: HOW IT WORKS -->
+<div class="brain-visual">
+  <div class="brain-box">
+    <span class="big-icon">📚</span>
+    <h3>Training Data</h3>
+    <p>Internet లోని కోట్ల పేజీలు, books, code</p>
+  </div>
+  <div class="arrow-flow">
+    <div class="arrow">→</div>
+    <span>Billions of examples ఇస్తాం</span>
+  </div>
+  <div class="brain-box" style="border-color:rgba(124,111,255,0.5)">
+    <span class="big-icon">🧠</span>
+    <h3>LLM Model</h3>
+    <p>Large Language Model<br>Trillions of patterns నేర్చుకుంటుంది</p>
+  </div>
+  <div class="arrow-flow">
+    <div class="arrow">→</div>
+    <span>Question ఇస్తే Answer వస్తుంది</span>
+  </div>
+  <div class="brain-box" style="border-color:rgba(255,111,176,0.5)">
+    <span class="big-icon">💡</span>
+    <h3>Generated Output</h3>
+    <p>Text, Code, Images, Audio — కొత్తగా తయారవుతుంది</p>
+  </div>
+</div>
+
+<!-- SECTION 3: TRADITIONAL vs GENERATIVE -->
+<div class="section">
+  <div class="section-title">⚔️ Traditional AI vs Generative AI</div>
+  <div class="section-telugu">పాత AI vs కొత్త Gen AI — తేడా అర్థం చేసుకోండి</div>
+  <table class="compare-table">
+    <tr>
+      <th>Feature</th>
+      <th><span class="tag trad">Traditional AI</span></th>
+      <th><span class="tag gen">Generative AI</span></th>
+    </tr>
+    <tr>
+      <td>🎯 Task</td>
+      <td>Classify / Predict existing things<br><small style="color:#6060aa">ఉన్నది చూసి predict చేయడం</small></td>
+      <td>Create NEW content<br><small style="color:#7070aa">కొత్తది తయారు చేయడం</small></td>
+    </tr>
+    <tr>
+      <td>📧 Example</td>
+      <td>Spam detection — "Is this email spam?"<br><small style="color:#6060aa">Yes/No జవాబు మాత్రమే</small></td>
+      <td>Write a full email for me<br><small style="color:#7070aa">పూర్తి email రాసి ఇవ్వడం</small></td>
+    </tr>
+    <tr>
+      <td>🖼️ Image</td>
+      <td>Is this a cat or dog? (Classification)<br><small style="color:#6060aa">గుర్తించడం మాత్రమే</small></td>
+      <td>Draw me a cat on a mountain<br><small style="color:#7070aa">చిత్రం తయారు చేయడం</small></td>
+    </tr>
+    <tr>
+      <td>💻 Code</td>
+      <td>Detect bugs in existing code<br><small style="color:#6060aa">bug ఉందా అని చెప్పడం</small></td>
+      <td>Write Flutter code for me<br><small style="color:#7070aa">పూర్తి code రాసి ఇవ్వడం</small></td>
+    </tr>
+    <tr>
+      <td>🔢 Output type</td>
+      <td>Fixed categories (Yes/No, A/B/C)</td>
+      <td>Open-ended — infinite possibilities</td>
+    </tr>
+  </table>
+</div>
+
+<!-- SECTION 4: TIMELINE -->
+<div class="section">
+  <div class="section-title">📅 GenAI Evolution Timeline</div>
+  <div class="section-telugu">GenAI ఎలా పెరిగింది — చరిత్ర ఒక్కసారి చూద్దాం</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2017</div>
+      <div class="tl-title">🔬 Transformer Architecture</div>
+      <div class="tl-desc">Google "Attention Is All You Need" paper — అన్ని modern AI models కి base. Telugu లో: ఒక revolutionary invention వచ్చింది.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#ff6fb0"></div>
+      <div class="tl-year">2020</div>
+      <div class="tl-title">🤖 GPT-3 by OpenAI</div>
+      <div class="tl-desc">175 billion parameters. Human-like text generation ప్రపంచాన్ని ఆశ్చర్యపరిచింది.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#ffb347"></div>
+      <div class="tl-year">2022</div>
+      <div class="tl-title">🎨 DALL-E & Stable Diffusion</div>
+      <div class="tl-desc">Text నుండి Images తయారవ్వడం start అయింది — "a dog flying in space" అంటే image వస్తుంది!</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#66ffaa"></div>
+      <div class="tl-year">Nov 2022</div>
+      <div class="tl-title">💥 ChatGPT Launch</div>
+      <div class="tl-desc">100 million users in 2 months! ప్రపంచం మారిపోయింది. Everyone started using AI.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#7c6fff"></div>
+      <div class="tl-year">2023-2024</div>
+      <div class="tl-title">🚀 Claude, Gemini, Llama</div>
+      <div class="tl-desc">Anthropic Claude, Google Gemini, Meta Llama — competition started. Developer APIs అందుబాటులోకి వచ్చాయి.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#ff6fb0"></div>
+      <div class="tl-year">2025</div>
+      <div class="tl-title">📱 AI in Every App</div>
+      <div class="tl-desc">Flutter apps లో AI features — chat, image generation, code completion — అన్ని చోట్లా వస్తున్నాయి!</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: FLUTTER USE CASES -->
+<div class="section">
+  <div class="section-title">📱 Flutter + GenAI = Super Apps!</div>
+  <div class="section-telugu">మీ Flutter apps లో AI ఎలా వాడవచ్చో చూడండి — Real-world use cases</div>
+  <div class="usecase-grid">
+    <div class="usecase-card">
+      <div class="uc-icon">💬</div>
+      <h4>AI Chatbot in App</h4>
+      <div class="uc-telugu">మీ app లో తెలివైన assistant</div>
+      <p>Customer support, Q&amp;A, personal assistant — AI తో మాట్లాడవచ్చు</p>
+      <div class="code-snippet">// Flutter + Claude API<br>final response = await claude.message(<br>  "Help me with my order"<br>);</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">📝</div>
+      <h4>Smart Content Generator</h4>
+      <div class="uc-telugu">Content automatically రాయించుకోవడం</div>
+      <p>Product descriptions, social posts, emails — AI రాస్తుంది</p>
+      <div class="code-snippet">// Generate product desc<br>prompt: "Write description<br>for: $productName"</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🖼️</div>
+      <h4>Image Analysis</h4>
+      <div class="uc-telugu">Photo చూసి చెప్పడం</div>
+      <p>Upload photo, AI explains what's in it — medical, retail, food apps</p>
+      <div class="code-snippet">// Send image to Claude<br>vision.analyze(<br>  image: capturedPhoto<br>)</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🌐</div>
+      <h4>Auto Translation</h4>
+      <div class="uc-telugu">Telugu ↔ English automatic</div>
+      <p>Translate app content dynamically — no hardcoded strings needed</p>
+      <div class="code-snippet">// Translate on-the-fly<br>translate("నమస్కారం",<br>  to: "English")</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🔍</div>
+      <h4>Smart Search</h4>
+      <div class="uc-telugu">Natural language తో search</div>
+      <p>"Show me red shoes under 2000 rupees" — AI అర్థం చేసుకుంటుంది</p>
+      <div class="code-snippet">// Semantic search<br>search.query(<br>  "budget shoes red"<br>)</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">📊</div>
+      <h4>Data Summarizer</h4>
+      <div class="uc-telugu">పెద్ద data ని చిన్నగా చెప్పడం</div>
+      <p>Long reports → short summary. Analytics data → human-readable insights</p>
+      <div class="code-snippet">// Summarize report<br>summarize(<br>  data: salesReport<br>)</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="quiz-section">
+  <div class="quiz-header">🧠 Chapter 1 Quiz</div>
+  <div class="quiz-telugu">ఈ chapter అర్థమైందో చూద్దాం — అన్ని questions కి answer చేయండి!</div>
+
+  <!-- Q1 -->
+  <div class="question" id="q1">
+    <div class="q-text">Q1. What makes Generative AI different from Traditional AI?</div>
+    <div class="q-telugu">Generative AI ని Traditional AI నుండి వేరు చేసేది ఏమిటి?</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q1','wrong')"><span class="opt-key">A</span> It uses more data than traditional AI</div>
+      <div class="option" onclick="answer(this,'q1','correct')"><span class="opt-key">B</span> It creates NEW content (text, images, code) that never existed before</div>
+      <div class="option" onclick="answer(this,'q1','wrong')"><span class="opt-key">C</span> It only works with images, not text</div>
+      <div class="option" onclick="answer(this,'q1','wrong')"><span class="opt-key">D</span> It is faster than traditional AI</div>
+    </div>
+    <div class="feedback correct" id="q1-correct">✅ Correct! GenAI creates NEW content — text, images, code — things that didn't exist before! Traditional AI only classifies/predicts. (జనరేటివ్ AI కొత్తది తయారు చేస్తుంది!)</div>
+    <div class="feedback wrong" id="q1-wrong">❌ Not quite! The KEY difference is that GenAI CREATES new content. Think: Traditional AI says "this is a cat" — GenAI draws you a cat! (తప్పు! GenAI కొత్త content తయారు చేస్తుంది.)</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question" id="q2">
+    <div class="q-text">Q2. As a Flutter developer, which is the BEST use case for GenAI?</div>
+    <div class="q-telugu">Flutter developer గా, GenAI ని ఎక్కడ వాడటం best?</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q2','wrong')"><span class="opt-key">A</span> Making the app load faster</div>
+      <div class="option" onclick="answer(this,'q2','wrong')"><span class="opt-key">B</span> Changing app colors automatically</div>
+      <div class="option" onclick="answer(this,'q2','correct')"><span class="opt-key">C</span> Adding a smart AI assistant that answers user questions in the app</div>
+      <div class="option" onclick="answer(this,'q2','wrong')"><span class="opt-key">D</span> Reducing app size</div>
+    </div>
+    <div class="feedback correct" id="q2-correct">✅ Perfect! Adding AI chatbots/assistants is one of the most powerful Flutter + GenAI combinations! Users can ask questions in natural language. (చాలా బాగా చెప్పారు!)</div>
+    <div class="feedback wrong" id="q2-wrong">❌ Try again! GenAI is about intelligence and content creation — not performance optimization. Think about features that help users COMMUNICATE or CREATE. (మళ్ళీ ఆలోచించండి!)</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question" id="q3">
+    <div class="q-text">Q3. What does "LLM" stand for?</div>
+    <div class="q-telugu">LLM అంటే full form ఏమిటి?</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q3','wrong')"><span class="opt-key">A</span> Low Level Machine</div>
+      <div class="option" onclick="answer(this,'q3','wrong')"><span class="opt-key">B</span> Linear Learning Method</div>
+      <div class="option" onclick="answer(this,'q3','correct')"><span class="opt-key">C</span> Large Language Model</div>
+      <div class="option" onclick="answer(this,'q3','wrong')"><span class="opt-key">D</span> Local Logic Module</div>
+    </div>
+    <div class="feedback correct" id="q3-correct">✅ Excellent! Large Language Model — "Large" means billions of parameters, "Language" means it understands text, "Model" means trained AI. (Large = పెద్దది, Language = భాష, Model = trained AI!)</div>
+    <div class="feedback wrong" id="q3-wrong">❌ LLM = Large Language Model! These are massive AI models trained on huge amounts of text data. ChatGPT, Claude — all are LLMs! (LLM = Large Language Model!)</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question" id="q4">
+    <div class="q-text">Q4. Which year did ChatGPT launch and become viral?</div>
+    <div class="q-telugu">ChatGPT ఏ సంవత్సరం launch అయి viral అయింది?</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q4','wrong')"><span class="opt-key">A</span> 2020</div>
+      <div class="option" onclick="answer(this,'q4','wrong')"><span class="opt-key">B</span> 2021</div>
+      <div class="option" onclick="answer(this,'q4','correct')"><span class="opt-key">C</span> November 2022</div>
+      <div class="option" onclick="answer(this,'q4','wrong')"><span class="opt-key">D</span> 2024</div>
+    </div>
+    <div class="feedback correct" id="q4-correct">✅ Right! November 2022 — 100 million users in just 2 months! Fastest growing app in history. ప్రపంచం shock అయింది!</div>
+    <div class="feedback wrong" id="q4-wrong">❌ ChatGPT launched in November 2022 and reached 100 million users in 2 months — fastest ever! (November 2022 లో launch అయింది!)</div>
+  </div>
+
+  <div class="score-display" id="scoreDisplay"></div>
+</div>
+
+<!-- ASSIGNMENT SECTION -->
+<div class="assignment">
+  <div class="assignment-header">📋 Chapter 1 Assignment</div>
+  <div class="assignment-telugu">ఈ assignment చేయండి — చేసిన తర్వాత Chapter 2 లోకి వెళ్తాం!</div>
+
+  <div class="task">
+    <div class="task-num">1</div>
+    <div class="task-content">
+      <h4>🔍 Research Task — 15 minutes</h4>
+      <p>Google లో "ChatGPT" open చేయండి. ఒక question ask చేయండి: <em>"Explain what a Flutter widget is in simple terms"</em> — output చూడండి. ఇది Generative AI in action!</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-num">2</div>
+    <div class="task-content">
+      <h4>📱 Identify Use Case — 10 minutes</h4>
+      <p>మీరు ఇప్పుడు work చేస్తున్న Flutter app లో (లేదా మీకు ఇష్టమైన app లో) — GenAI add చేస్తే ఏ feature బాగుంటుందో ఒకటి ఆలోచించండి. Write it down!</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-num">3</div>
+    <div class="task-content">
+      <h4>💬 Bonus Challenge — Try Claude AI</h4>
+      <p>claude.ai లో account చేసుకోండి (free). Ask: <em>"Write a simple Flutter widget that shows a greeting message"</em> — ఇది AI generated code! Next chapter లో మనం API తో ఇదే Flutter లో చేస్తాం.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT CHAPTER -->
+<a class="next-btn" href="#" onclick="alert('Chapter 2 coming soon! Assignment పూర్తి చేయండి మొదట 🎯')">
+  Chapter 2 కి వెళ్ళండి → How LLMs Work
+</a>
+
+<script>
+  // Progress tracking
+  let answered = {};
+  let correctCount = 0;
+  const totalQuestions = 4;
+
+  function answer(el, qId, result) {
+    if (answered[qId]) return;
+    answered[qId] = true;
+
+    const opts = el.closest('.options').querySelectorAll('.option');
+    opts.forEach(o => o.style.pointerEvents = 'none');
+    el.classList.add(result);
+
+    const fb = document.getElementById(qId + '-' + result);
+    fb.classList.add('show');
+
+    if (result === 'correct') correctCount++;
+
+    // Update progress
+    const progress = (Object.keys(answered).length / totalQuestions) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+
+    // Show score if all answered
+    if (Object.keys(answered).length === totalQuestions) {
+      const scoreEl = document.getElementById('scoreDisplay');
+      scoreEl.classList.add('show');
+      const pct = Math.round((correctCount / totalQuestions) * 100);
+      let emoji = pct === 100 ? '🏆' : pct >= 75 ? '🎉' : pct >= 50 ? '👍' : '💪';
+      scoreEl.innerHTML = `
+        <div style="font-size:3rem;margin-bottom:12px">${emoji}</div>
+        <div style="font-size:1.4rem;font-weight:700;color:#c8c8ff">Score: ${correctCount}/${totalQuestions} (${pct}%)</div>
+        <div style="font-size:0.95rem;color:#7070aa;margin-top:8px">
+          ${pct === 100 ? 'అద్భుతం! Perfect score! Chapter 2 కి ready!' :
+            pct >= 75 ? 'చాలా బాగా చేశారు! Assignment చేసి Chapter 2 కి వెళ్ళండి.' :
+            pct >= 50 ? 'బాగుంది! కానీ wrong answers మళ్ళీ చదవండి.' :
+            'Chapter 1 మళ్ళీ చదవండి — questions మళ్ళీ try చేయండి!'}
+        </div>
+      `;
+    }
+  }
+
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    if (Object.keys(answered).length < totalQuestions) {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 50;
+      // Only update if not quiz-driven
+    }
+  });
+</script>
+</body>
+</html>
